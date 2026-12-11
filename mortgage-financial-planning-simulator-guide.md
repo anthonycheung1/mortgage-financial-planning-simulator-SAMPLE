@@ -1,11 +1,14 @@
 # Mortgage & Financial Planning Simulator
-## Step-by-step development guide — Stage 1 and full project roadmap
+
+# Section I — Roadmap, objectives and hints
+
+### Step-by-step development guide — Stage 1 and full project roadmap
 
 This document collects the project roadmap, architectural decisions, complete Stage 1 implementation, and the hints/testing guidance.
 
 The goal is to build a polished React and TypeScript financial simulator suitable for a junior frontend developer portfolio.
 
-## 1. Technology stack
+### 1. Technology stack
 
 - React
 - TypeScript
@@ -23,7 +26,7 @@ The goal is to build a polished React and TypeScript financial simulator suitabl
 
 The initial implementation is frontend-only. Do not introduce PHP, Node.js, a database, authentication, or cloud persistence until the core simulator works.
 
-## 2. Overall development roadmap
+### 2. Overall development roadmap
 
 1. **Project setup and dashboard foundation** — Vite, TypeScript, folder structure, CSS, navigation and dashboard layout.
 2. **Financial profile and employment** — multiple employment sources, salary calculations, employment frequencies and income growth.
@@ -36,9 +39,9 @@ The initial implementation is frontend-only. Do not introduce PHP, Node.js, a da
 
 **Recommendation:** Complete Stages 1–7 before introducing a backend. A fully functional frontend-only simulator is already a substantial portfolio project.
 
-## 3. Architectural decisions
+### 3. Architectural decisions
 
-### 3.1 Separate calculations from React
+#### 3.1 Separate calculations from React
 
 Keep financial calculations in independent TypeScript modules, not inside React components.
 
@@ -54,7 +57,7 @@ calculations/
 
 A React component should display calculation results, not implement the calculation itself.
 
-### 3.2 Currency, dates and precision
+#### 3.2 Currency, dates and precision
 
 - Use AUD ($) for all financial amounts.
 - Use Australian financial years for tax calculations.
@@ -63,7 +66,7 @@ A React component should display calculation results, not implement the calculat
 - Make dates, interest rates and repayment frequencies configurable.
 - Store monetary amounts in integer cents where practical to reduce floating-point rounding errors.
 
-### 3.3 Support multiple financial entities
+#### 3.3 Support multiple financial entities
 
 Do not design the data model around a single job or mortgage.
 
@@ -79,13 +82,13 @@ interface FinancialProfile {
 
 This supports multiple jobs, investment properties and offset accounts.
 
-### 3.4 Work in increments
+#### 3.4 Work in increments
 
 At the end of each stage, the application should remain functional. Commit each completed stage to GitHub to preserve a useful development history.
 
 ---
 
-# Stage 1 — Project setup and dashboard foundation
+## Stage 1 — Project setup and dashboard foundation
 
 **Objective:** Build the initial application, establish its architecture and create the dashboard interface.
 
@@ -99,9 +102,533 @@ At the end of this stage, the application should have:
 - A responsive layout.
 - A foundation for the remaining modules.
 
-## Step 1.1 — Create the Vite project
+### Step 1.1 — Create the Vite project
 
 **Hint:** Vite provides a lightweight development environment for React applications. TypeScript lets us define financial data structures and catch many mistakes before runtime.
+
+### Step 1.2 — Configure package scripts
+
+Attempt this step before consulting the corresponding implementation in Section II.
+
+### Step 1.3 — Create the folder structure
+
+**Hint:** Do not implement every page immediately. Create placeholders for pages belonging to later stages.
+
+### Step 1.4 — Create the application entry point
+
+**File: `src/main.tsx`**
+
+**Hints:**
+- `BrowserRouter` enables client-side navigation.
+- Users can move between dashboard, mortgages and financial profile pages without reloading the entire application.
+
+### Step 1.5 — Create the navigation sidebar
+
+**File: `src/components/layout/Sidebar.tsx`**
+
+**Hints:**
+1. `NavLink` is useful because it automatically tracks the active route.
+2. `map()` generates navigation links from an array rather than requiring each link to be written individually.
+3. `key` gives React a stable identifier for each rendered item.
+4. The icon component is assigned to a variable before being rendered. This is a pattern used frequently in React.
+
+### Step 1.6 — Create the header
+
+**File: `src/components/layout/Header.tsx`**
+
+### Step 1.7 — Create the main layout
+
+**File: `src/components/layout/MainLayout.tsx`**
+
+**Hint:** `Outlet` is a React Router component that renders the page associated with the currently selected nested route. This allows one shared sidebar and header to be used across all pages.
+
+### Step 1.8 — Create the page title component
+
+**File: `src/components/common/PageTitle.tsx`**
+
+**Hint:** The interface defines the properties expected by the component. Try temporarily removing `description` from a component that uses `PageTitle`. TypeScript should identify the missing required property.
+
+### Step 1.9 — Create the dashboard summary card
+
+**File: `src/components/dashboard/SummaryCard.tsx`**
+
+**Hint:** This demonstrates component reusability. Instead of creating four separate cards with nearly identical JSX, create one component and pass different properties to it.
+
+### Step 1.10 — Create the mortgage overview
+
+**File: `src/components/dashboard/MortgageOverview.tsx`**
+
+**Hints:**
+- `Intl.NumberFormat` handles Australian currency formatting.
+- `Math.max()` prevents the illustrative interest-bearing balance from becoming negative.
+- The example uses static data for now. Later, mortgage details will come from application state.
+- The offset balance and mortgage balance remain separate.
+
+### Step 1.11 — Create the cash flow overview
+
+**File: `src/components/dashboard/CashFlowOverview.tsx`**
+
+**Hint:** This is a good opportunity to practise `reduce()`. It accumulates all income and expenditure amounts into a single monthly surplus.
+
+### Step 1.12 — Build the dashboard page
+
+**File: `src/pages/Dashboard.tsx`**
+
+### Step 1.13 — Create placeholder pages
+
+**File: `src/pages/FinancialProfile.tsx`**
+
+**File: `src/pages/Mortgages.tsx`**
+
+**File: `src/pages/Income.tsx`**
+
+**File: `src/pages/Expenses.tsx`**
+
+**File: `src/pages/Scenarios.tsx`**
+
+### Step 1.14 — Configure application routing
+
+**File: `src/App.tsx`**
+
+### Step 1.15 — Add global styling
+
+**File: `src/styles/global.css`**
+
+### Step 1.16 — Style the application layout
+
+**File: `src/styles/layout.css`**
+
+### Step 1.17 — Test the application
+
+Check that:
+
+- The dashboard loads.
+- The sidebar appears.
+- All six navigation links work.
+- The active navigation item changes.
+- The summary cards display correctly.
+- Mortgage information appears.
+- Monthly cash flow calculates correctly.
+- The layout adapts to narrower screens.
+
+The expected illustrative monthly surplus is **$7,206**.
+
+## 4. Remaining stages — Detailed implementation requirements and hints
+
+The following is the development specification for the remaining stages. Each stage should be implemented with the same workflow as Stage 1: objective, hints, complete code for each new or modified file, explanation, and tests.
+
+### Stage 2 — Financial profile and employment management
+
+**Objective:** Allow users to add, edit and delete multiple employment sources.
+
+#### Functionality
+
+- Full-time annual salary.
+- Part-time annual salary.
+- Casual hourly employment.
+- Daily contract rates.
+- Freelance income.
+- Employment frequency and hours.
+- Employment start and end dates.
+- Annual salary increases.
+- Bonuses and irregular income.
+- Gross monthly and annual income summaries.
+
+#### Suggested files
+
+```text
+src/
+├── types/
+│   └── employment.ts
+├── components/
+│   └── employment/
+│       ├── EmploymentForm.tsx
+│       ├── EmploymentList.tsx
+│       └── EmploymentCard.tsx
+├── calculations/
+│   └── income.ts
+└── stores/
+    └── financialStore.ts
+```
+
+#### Hints
+
+1. Define a TypeScript union for employment types rather than using arbitrary strings.
+2. Use React Hook Form to manage form values.
+3. Use Zod to validate required fields and numeric ranges.
+4. Use a stable ID for each employment source.
+5. Implement create, read, update and delete operations.
+6. Keep calculations such as annualising hourly or daily rates outside the form component.
+7. Test different pay frequencies and part-time arrangements.
+
+**Important design decision:** Distinguish annual salary from annualised earnings. A casual worker's estimated annual income depends on hours and weeks worked; it is not necessarily a guaranteed salary.
+
+### Stage 3 — Australian tax calculator
+
+**Objective:** Estimate annual income tax and take-home income using combined taxable income.
+
+#### Functionality
+
+- Progressive marginal tax brackets.
+- Medicare levy.
+- HELP/HECS repayments.
+- Multiple employment sources.
+- Freelance and other taxable income.
+- Salary sacrifice assumptions.
+- Employer superannuation contributions.
+- Financial-year selection.
+- Estimated withholding versus estimated annual tax liability.
+
+#### Suggested files
+
+```text
+src/
+├── calculations/
+│   ├── tax.ts
+│   ├── medicare.ts
+│   ├── help.ts
+│   └── super.ts
+├── data/
+│   └── taxBrackets.ts
+└── types/
+    └── tax.ts
+```
+
+#### Hints
+
+1. Store tax brackets as configurable data, not as conditions scattered throughout components.
+2. Apply marginal rates progressively to portions of taxable income.
+3. Calculate tax on combined taxable income, not separately for each job.
+4. Keep Medicare levy and HELP repayment calculations as separate functions.
+5. Distinguish gross income, taxable income, tax liability, withholding and take-home income.
+6. Treat employer super as separate from take-home pay.
+7. Include tax-year assumptions and document them clearly.
+8. Write tests for incomes just below, at and above each tax threshold.
+
+Tax rates and thresholds change. Use the correct Australian tax-year rules when implementing this stage, and make the assumptions visible in the application. Do not present estimates as an official tax assessment.
+
+### Stage 4 — Mortgage and offset calculation engine
+
+**Objective:** Build the core financial calculation engine.
+
+#### Functionality
+
+- Multiple properties and mortgages.
+- Multiple offset accounts.
+- Principal and interest repayments.
+- Daily interest accrual.
+- Monthly, fortnightly and weekly repayment frequencies.
+- Additional repayments.
+- Variable interest rates.
+- Fixed interest periods.
+- Offset savings.
+- Principal and interest breakdown.
+- Amortisation schedules.
+- Estimated mortgage-free date.
+
+#### Suggested files
+
+```text
+src/
+├── calculations/
+│   ├── mortgage.ts
+│   ├── offset.ts
+│   └── amortisation.ts
+├── types/
+│   ├── mortgage.ts
+│   ├── property.ts
+│   └── offset.ts
+└── components/
+    └── mortgages/
+        ├── MortgageForm.tsx
+        ├── MortgageList.tsx
+        └── MortgageDetails.tsx
+```
+
+#### Hints
+
+1. Keep the outstanding loan principal separate from the offset balance.
+2. Interest is calculated on the eligible interest-bearing balance, not by reducing the principal with the offset.
+3. For daily interest, calculate interest using the applicable daily balance and rate.
+4. Account for dates when rates change and payments occur.
+5. Make repayment frequency explicit.
+6. Consider rounding rules and when the lender applies interest.
+7. Test zero interest, full offset, partial offset, insufficient repayment and early repayment cases.
+8. Keep the financial calculation functions independent of React.
+
+A simplified interest calculation is:
+
+\[
+I_t = \frac{r_t}{m}\max(0,L_t-O_t)
+\]
+
+Where:
+
+- \(I_t\) = interest charged during the period.
+- \(r_t\) = annual interest rate.
+- \(m\) = number of interest periods per year.
+- \(L_t\) = outstanding loan balance.
+- \(O_t\) = eligible offset balance.
+
+Principal reduction:
+
+\[
+P_t=R_t-I_t
+\]
+
+Updated loan balance:
+
+\[
+L_{t+1}=L_t-P_t
+\]
+
+Here, \(R_t\) is the repayment.
+
+These are simplified periodic equations. The eventual daily-interest model should account for actual calendar days, payment dates, rate changes, rounding and lender-specific conventions.
+
+### Stage 5 — Income, expenses and cash flow
+
+**Objective:** Combine income, expenditure and mortgage commitments to determine available cash flow.
+
+#### Functionality
+
+- Employment income.
+- Freelance income.
+- Rental income.
+- Investment income.
+- Recurring living expenses.
+- Irregular expenses.
+- Mortgage repayments.
+- Rental property expenses.
+- Rental vacancies.
+- Monthly surplus or deficit.
+- Automatic surplus allocation to nominated offset accounts.
+
+#### Suggested files
+
+```text
+src/
+├── calculations/
+│   ├── income.ts
+│   ├── expenses.ts
+│   └── cashFlow.ts
+├── components/
+│   ├── income/
+│   ├── expenses/
+│   └── cashflow/
+└── types/
+    ├── expenses.ts
+    └── otherIncome.ts
+```
+
+#### Hints
+
+1. Give each expense a frequency, such as weekly, fortnightly, monthly or annually.
+2. Convert recurring values to a common monthly or annual basis before aggregating them.
+3. Distinguish gross income from net income.
+4. Avoid double-counting mortgage repayments as both expenses and principal reduction in net-worth calculations.
+5. Allow users to choose how monthly surplus is allocated.
+6. Account for timing differences between income and expenses.
+
+Example monthly cash flow:
+
+| Item | Amount |
+|---|---:|
+| Net employment income | $11,000 |
+| Freelance income | $2,000 |
+| Rental income | $3,000 |
+| Living expenses | -$3,500 |
+| Mortgage repayments | -$4,294 |
+| Other expenses | -$1,000 |
+| **Monthly surplus** | **$7,206** |
+
+### Stage 6 — Financial projections and scenario modelling
+
+**Objective:** Project financial outcomes under different assumptions.
+
+#### Functionality
+
+- Baseline, optimistic and pessimistic scenarios.
+- Interest rate changes.
+- Salary increases.
+- Additional employment.
+- Periods of unemployment.
+- Redundancy payments.
+- Changes in expenses.
+- Rental vacancies.
+- Changes in rental income.
+- Additional mortgage repayments.
+- Offset contributions.
+- Mortgage-free date.
+- Financial milestones.
+
+#### Suggested files
+
+```text
+src/
+├── calculations/
+│   └── projections.ts
+├── types/
+│   └── scenario.ts
+├── stores/
+│   └── scenarioStore.ts
+└── components/
+    └── scenarios/
+        ├── ScenarioForm.tsx
+        ├── ScenarioList.tsx
+        ├── ScenarioComparison.tsx
+        └── ScenarioControls.tsx
+```
+
+#### Hints
+
+1. Define a scenario as a set of assumptions and changes to a baseline financial profile.
+2. Avoid duplicating the entire calculation engine for each scenario.
+3. Reuse the same projection functions with different inputs.
+4. Keep scenario data separate from the user's baseline profile.
+5. Use controlled inputs and sliders for interactive assumptions.
+6. Ensure changing an assumption recalculates dependent projections.
+7. Test scenarios with no changes to confirm they reproduce the baseline.
+8. Consider the order in which income, expenses, repayments, interest and offset contributions are applied each month.
+
+Example what-if questions:
+
+- What if I lose one of my jobs?
+- What if I receive a $30,000 redundancy payment?
+- What if interest rates increase by 1%?
+- What if my salary increases by $10,000?
+- What if I purchase another investment property?
+- What if I increase offset contributions by $500 per month?
+
+### Stage 7 — Dashboard visualisations and testing
+
+**Objective:** Replace demonstration values with live calculations and make the dashboard useful for understanding financial outcomes.
+
+#### Visualisations
+
+- Mortgage balance over time.
+- Offset balance over time.
+- Net mortgage debt.
+- Cumulative interest paid.
+- Monthly income versus expenses.
+- Scenario comparison.
+- Estimated mortgage-free date.
+
+Use Recharts for the visualisations.
+
+#### Testing
+
+Use Vitest for unit tests of:
+
+- Mortgage repayments.
+- Daily and periodic interest.
+- Offset savings.
+- Income annualisation.
+- Australian tax calculations.
+- Monthly surplus.
+- Projection calculations.
+- Scenario comparisons.
+
+Use Playwright later for end-to-end tests such as:
+
+- Adding an employment source.
+- Editing a mortgage.
+- Creating a scenario.
+- Changing an interest rate.
+- Verifying that dashboard results update.
+
+#### Hints
+
+1. Test calculation functions independently of React.
+2. Use known numerical examples as test cases.
+3. Include boundary conditions and invalid inputs.
+4. Test that the baseline scenario matches the baseline projection.
+5. Use accessible labels and meaningful chart tooltips.
+6. Ensure charts remain usable on smaller screens.
+
+### Stage 8 — Persistence and deployment
+
+**Objective:** Make the application usable across sessions and deploy it publicly.
+
+#### Functionality
+
+- Local storage persistence.
+- Saved financial profiles.
+- Saved and duplicated scenarios.
+- CSV export.
+- Responsive interface polish.
+- GitHub repository.
+- Cloudflare Pages deployment.
+
+#### Hints
+
+1. Start with local storage before introducing a backend.
+2. Validate persisted data when loading it.
+3. Consider a version field in the saved data structure to support future migrations.
+4. Do not store sensitive financial data in a public repository.
+5. If adding accounts and cloud persistence later, consider PHP + MySQL or Node.js + PostgreSQL.
+6. Keep authentication and database work separate from the core calculation engine.
+
+---
+
+## 5. Suggested workflow for every implementation step
+
+For each feature, follow this sequence:
+
+1. **Objective:** Understand what the feature needs to do.
+2. **Hints:** Review the relevant React, TypeScript, JavaScript or mathematical concepts.
+3. **Implementation:** Create or modify the specified files.
+4. **Explanation:** Understand the important functions, components, types and calculations.
+5. **Testing:** Run the code, compare expected results and investigate errors.
+6. **Git commit:** Commit the completed feature before moving on.
+
+Use three levels of implementation guidance:
+
+- **Essential:** Code required to complete the application.
+- **Optional:** Additional functionality that improves the project.
+- **Challenge:** An opportunity to implement something independently before reviewing the solution.
+
+## 6. Portfolio positioning
+
+**Project title:** Mortgage & Financial Planning Simulator
+
+**Suggested description:**
+
+*A React and TypeScript financial modelling application that projects mortgage repayments, offset account balances, household cash flow and long-term financial outcomes under configurable income, expenditure and interest rate scenarios.*
+
+This project complements a Personal Finance Dashboard and an Australian Property Market Explorer by combining financial analysis, property-related data visualisation and a more sophisticated calculation engine.
+
+It can demonstrate:
+
+| Skill | Portfolio value |
+|---|---|
+| React and TypeScript | Very high |
+| Component architecture | Very high |
+| State management | High |
+| Data visualisation | Very high |
+| Mathematical calculations | High |
+| Form handling and validation | High |
+| Responsive design | High |
+| Unit testing | Very high |
+| API integration | Medium–high |
+| Backend development | Additional advantage |
+
+### 7. Final development recommendations
+
+1. Prioritise the frontend and calculation engine. Do not get distracted by PHP, authentication or database development initially.
+2. Make accuracy a selling point. Include unit tests for mortgage repayments, offset calculations, tax calculations and scenario projections. Document assumptions and limitations.
+3. Make the interface polished. A sophisticated financial dashboard with intuitive forms, interactive charts and responsive layouts will be more impressive than a technically complex application with an awkward interface.
+4. Use Git from the beginning and commit each completed feature.
+5. Introduce Zustand, React Hook Form and Zod when their functionality becomes useful, rather than forcing every dependency into the first stage.
+6. Distinguish estimates from actual bank calculations and tax assessments. Do not present projections as financial or tax advice.
+
+**Immediate next step:** After completing Stage 1, implement Stage 2 — Financial Profile and Employment Management. Build the ability to add, edit and delete multiple employment sources, calculate gross monthly and annual income, and configure salary growth. Use fictional data in the public demonstration version.
+
+---
+
+# Section II — Full code and implementation instructions (Stage 1)
+
+### Step 1.1 — Create the Vite project
 
 Run:
 
@@ -133,7 +660,7 @@ Start the development server:
 npm run dev
 ```
 
-## Step 1.2 — Configure package scripts
+### Step 1.2 — Configure package scripts
 
 Update the `scripts` section of `package.json`:
 
@@ -152,7 +679,7 @@ Update the `scripts` section of `package.json`:
 
 Keep the other dependencies and configuration generated by Vite.
 
-## Step 1.3 — Create the folder structure
+### Step 1.3 — Create the folder structure
 
 Replace the initial `src` folder structure with:
 
@@ -203,9 +730,7 @@ src/
 └── main.tsx
 ```
 
-**Hint:** Do not implement every page immediately. Create placeholders for pages belonging to later stages.
-
-## Step 1.4 — Create the application entry point
+### Step 1.4 — Create the application entry point
 
 **File: `src/main.tsx`**
 
@@ -230,11 +755,7 @@ ReactDOM.createRoot(
 );
 ```
 
-**Hints:**
-- `BrowserRouter` enables client-side navigation.
-- Users can move between dashboard, mortgages and financial profile pages without reloading the entire application.
-
-## Step 1.5 — Create the navigation sidebar
+### Step 1.5 — Create the navigation sidebar
 
 **File: `src/components/layout/Sidebar.tsx`**
 
@@ -331,13 +852,7 @@ export default function Sidebar() {
 }
 ```
 
-**Hints:**
-1. `NavLink` is useful because it automatically tracks the active route.
-2. `map()` generates navigation links from an array rather than requiring each link to be written individually.
-3. `key` gives React a stable identifier for each rendered item.
-4. The icon component is assigned to a variable before being rendered. This is a pattern used frequently in React.
-
-## Step 1.6 — Create the header
+### Step 1.6 — Create the header
 
 **File: `src/components/layout/Header.tsx`**
 
@@ -374,7 +889,7 @@ export default function Header() {
 }
 ```
 
-## Step 1.7 — Create the main layout
+### Step 1.7 — Create the main layout
 
 **File: `src/components/layout/MainLayout.tsx`**
 
@@ -401,9 +916,7 @@ export default function MainLayout() {
 }
 ```
 
-**Hint:** `Outlet` is a React Router component that renders the page associated with the currently selected nested route. This allows one shared sidebar and header to be used across all pages.
-
-## Step 1.8 — Create the page title component
+### Step 1.8 — Create the page title component
 
 **File: `src/components/common/PageTitle.tsx`**
 
@@ -428,9 +941,7 @@ export default function PageTitle({
 }
 ```
 
-**Hint:** The interface defines the properties expected by the component. Try temporarily removing `description` from a component that uses `PageTitle`. TypeScript should identify the missing required property.
-
-## Step 1.9 — Create the dashboard summary card
+### Step 1.9 — Create the dashboard summary card
 
 **File: `src/components/dashboard/SummaryCard.tsx`**
 
@@ -466,9 +977,7 @@ export default function SummaryCard({
 }
 ```
 
-**Hint:** This demonstrates component reusability. Instead of creating four separate cards with nearly identical JSX, create one component and pass different properties to it.
-
-## Step 1.10 — Create the mortgage overview
+### Step 1.10 — Create the mortgage overview
 
 **File: `src/components/dashboard/MortgageOverview.tsx`**
 
@@ -567,13 +1076,7 @@ export default function MortgageOverview() {
 }
 ```
 
-**Hints:**
-- `Intl.NumberFormat` handles Australian currency formatting.
-- `Math.max()` prevents the illustrative interest-bearing balance from becoming negative.
-- The example uses static data for now. Later, mortgage details will come from application state.
-- The offset balance and mortgage balance remain separate.
-
-## Step 1.11 — Create the cash flow overview
+### Step 1.11 — Create the cash flow overview
 
 **File: `src/components/dashboard/CashFlowOverview.tsx`**
 
@@ -634,9 +1137,7 @@ export default function CashFlowOverview() {
 }
 ```
 
-**Hint:** This is a good opportunity to practise `reduce()`. It accumulates all income and expenditure amounts into a single monthly surplus.
-
-## Step 1.12 — Build the dashboard page
+### Step 1.12 — Build the dashboard page
 
 **File: `src/pages/Dashboard.tsx`**
 
@@ -703,7 +1204,7 @@ export default function Dashboard() {
 
 These are demonstration values, not live financial calculations. They will be replaced with actual data as the calculation engine develops.
 
-## Step 1.13 — Create placeholder pages
+### Step 1.13 — Create placeholder pages
 
 **File: `src/pages/FinancialProfile.tsx`**
 
@@ -780,7 +1281,7 @@ export default function Scenarios() {
 }
 ```
 
-## Step 1.14 — Configure application routing
+### Step 1.14 — Configure application routing
 
 **File: `src/App.tsx`**
 
@@ -829,7 +1330,7 @@ export default function App() {
 }
 ```
 
-## Step 1.15 — Add global styling
+### Step 1.15 — Add global styling
 
 **File: `src/styles/global.css`**
 
@@ -878,7 +1379,7 @@ p {
 }
 ```
 
-## Step 1.16 — Style the application layout
+### Step 1.16 — Style the application layout
 
 **File: `src/styles/layout.css`**
 
@@ -1237,7 +1738,7 @@ p {
 }
 ```
 
-## Step 1.17 — Test the application
+### Step 1.17 — Test the application
 
 Run:
 
@@ -1257,416 +1758,3 @@ Check that:
 - The layout adapts to narrower screens.
 
 The expected illustrative monthly surplus is **$7,206**.
-
----
-
-# 4. Remaining stages — Detailed implementation requirements and hints
-
-The following is the development specification for the remaining stages. Each stage should be implemented with the same workflow as Stage 1: objective, hints, complete code for each new or modified file, explanation, and tests.
-
-## Stage 2 — Financial profile and employment management
-
-**Objective:** Allow users to add, edit and delete multiple employment sources.
-
-### Functionality
-
-- Full-time annual salary.
-- Part-time annual salary.
-- Casual hourly employment.
-- Daily contract rates.
-- Freelance income.
-- Employment frequency and hours.
-- Employment start and end dates.
-- Annual salary increases.
-- Bonuses and irregular income.
-- Gross monthly and annual income summaries.
-
-### Suggested files
-
-```text
-src/
-├── types/
-│   └── employment.ts
-├── components/
-│   └── employment/
-│       ├── EmploymentForm.tsx
-│       ├── EmploymentList.tsx
-│       └── EmploymentCard.tsx
-├── calculations/
-│   └── income.ts
-└── stores/
-    └── financialStore.ts
-```
-
-### Hints
-
-1. Define a TypeScript union for employment types rather than using arbitrary strings.
-2. Use React Hook Form to manage form values.
-3. Use Zod to validate required fields and numeric ranges.
-4. Use a stable ID for each employment source.
-5. Implement create, read, update and delete operations.
-6. Keep calculations such as annualising hourly or daily rates outside the form component.
-7. Test different pay frequencies and part-time arrangements.
-
-**Important design decision:** Distinguish annual salary from annualised earnings. A casual worker's estimated annual income depends on hours and weeks worked; it is not necessarily a guaranteed salary.
-
-## Stage 3 — Australian tax calculator
-
-**Objective:** Estimate annual income tax and take-home income using combined taxable income.
-
-### Functionality
-
-- Progressive marginal tax brackets.
-- Medicare levy.
-- HELP/HECS repayments.
-- Multiple employment sources.
-- Freelance and other taxable income.
-- Salary sacrifice assumptions.
-- Employer superannuation contributions.
-- Financial-year selection.
-- Estimated withholding versus estimated annual tax liability.
-
-### Suggested files
-
-```text
-src/
-├── calculations/
-│   ├── tax.ts
-│   ├── medicare.ts
-│   ├── help.ts
-│   └── super.ts
-├── data/
-│   └── taxBrackets.ts
-└── types/
-    └── tax.ts
-```
-
-### Hints
-
-1. Store tax brackets as configurable data, not as conditions scattered throughout components.
-2. Apply marginal rates progressively to portions of taxable income.
-3. Calculate tax on combined taxable income, not separately for each job.
-4. Keep Medicare levy and HELP repayment calculations as separate functions.
-5. Distinguish gross income, taxable income, tax liability, withholding and take-home income.
-6. Treat employer super as separate from take-home pay.
-7. Include tax-year assumptions and document them clearly.
-8. Write tests for incomes just below, at and above each tax threshold.
-
-Tax rates and thresholds change. Use the correct Australian tax-year rules when implementing this stage, and make the assumptions visible in the application. Do not present estimates as an official tax assessment.
-
-## Stage 4 — Mortgage and offset calculation engine
-
-**Objective:** Build the core financial calculation engine.
-
-### Functionality
-
-- Multiple properties and mortgages.
-- Multiple offset accounts.
-- Principal and interest repayments.
-- Daily interest accrual.
-- Monthly, fortnightly and weekly repayment frequencies.
-- Additional repayments.
-- Variable interest rates.
-- Fixed interest periods.
-- Offset savings.
-- Principal and interest breakdown.
-- Amortisation schedules.
-- Estimated mortgage-free date.
-
-### Suggested files
-
-```text
-src/
-├── calculations/
-│   ├── mortgage.ts
-│   ├── offset.ts
-│   └── amortisation.ts
-├── types/
-│   ├── mortgage.ts
-│   ├── property.ts
-│   └── offset.ts
-└── components/
-    └── mortgages/
-        ├── MortgageForm.tsx
-        ├── MortgageList.tsx
-        └── MortgageDetails.tsx
-```
-
-### Hints
-
-1. Keep the outstanding loan principal separate from the offset balance.
-2. Interest is calculated on the eligible interest-bearing balance, not by reducing the principal with the offset.
-3. For daily interest, calculate interest using the applicable daily balance and rate.
-4. Account for dates when rates change and payments occur.
-5. Make repayment frequency explicit.
-6. Consider rounding rules and when the lender applies interest.
-7. Test zero interest, full offset, partial offset, insufficient repayment and early repayment cases.
-8. Keep the financial calculation functions independent of React.
-
-A simplified interest calculation is:
-
-\[
-I_t = \frac{r_t}{m}\max(0,L_t-O_t)
-\]
-
-Where:
-
-- \(I_t\) = interest charged during the period.
-- \(r_t\) = annual interest rate.
-- \(m\) = number of interest periods per year.
-- \(L_t\) = outstanding loan balance.
-- \(O_t\) = eligible offset balance.
-
-Principal reduction:
-
-\[
-P_t=R_t-I_t
-\]
-
-Updated loan balance:
-
-\[
-L_{t+1}=L_t-P_t
-\]
-
-Here, \(R_t\) is the repayment.
-
-These are simplified periodic equations. The eventual daily-interest model should account for actual calendar days, payment dates, rate changes, rounding and lender-specific conventions.
-
-## Stage 5 — Income, expenses and cash flow
-
-**Objective:** Combine income, expenditure and mortgage commitments to determine available cash flow.
-
-### Functionality
-
-- Employment income.
-- Freelance income.
-- Rental income.
-- Investment income.
-- Recurring living expenses.
-- Irregular expenses.
-- Mortgage repayments.
-- Rental property expenses.
-- Rental vacancies.
-- Monthly surplus or deficit.
-- Automatic surplus allocation to nominated offset accounts.
-
-### Suggested files
-
-```text
-src/
-├── calculations/
-│   ├── income.ts
-│   ├── expenses.ts
-│   └── cashFlow.ts
-├── components/
-│   ├── income/
-│   ├── expenses/
-│   └── cashflow/
-└── types/
-    ├── expenses.ts
-    └── otherIncome.ts
-```
-
-### Hints
-
-1. Give each expense a frequency, such as weekly, fortnightly, monthly or annually.
-2. Convert recurring values to a common monthly or annual basis before aggregating them.
-3. Distinguish gross income from net income.
-4. Avoid double-counting mortgage repayments as both expenses and principal reduction in net-worth calculations.
-5. Allow users to choose how monthly surplus is allocated.
-6. Account for timing differences between income and expenses.
-
-Example monthly cash flow:
-
-| Item | Amount |
-|---|---:|
-| Net employment income | $11,000 |
-| Freelance income | $2,000 |
-| Rental income | $3,000 |
-| Living expenses | -$3,500 |
-| Mortgage repayments | -$4,294 |
-| Other expenses | -$1,000 |
-| **Monthly surplus** | **$7,206** |
-
-## Stage 6 — Financial projections and scenario modelling
-
-**Objective:** Project financial outcomes under different assumptions.
-
-### Functionality
-
-- Baseline, optimistic and pessimistic scenarios.
-- Interest rate changes.
-- Salary increases.
-- Additional employment.
-- Periods of unemployment.
-- Redundancy payments.
-- Changes in expenses.
-- Rental vacancies.
-- Changes in rental income.
-- Additional mortgage repayments.
-- Offset contributions.
-- Mortgage-free date.
-- Financial milestones.
-
-### Suggested files
-
-```text
-src/
-├── calculations/
-│   └── projections.ts
-├── types/
-│   └── scenario.ts
-├── stores/
-│   └── scenarioStore.ts
-└── components/
-    └── scenarios/
-        ├── ScenarioForm.tsx
-        ├── ScenarioList.tsx
-        ├── ScenarioComparison.tsx
-        └── ScenarioControls.tsx
-```
-
-### Hints
-
-1. Define a scenario as a set of assumptions and changes to a baseline financial profile.
-2. Avoid duplicating the entire calculation engine for each scenario.
-3. Reuse the same projection functions with different inputs.
-4. Keep scenario data separate from the user's baseline profile.
-5. Use controlled inputs and sliders for interactive assumptions.
-6. Ensure changing an assumption recalculates dependent projections.
-7. Test scenarios with no changes to confirm they reproduce the baseline.
-8. Consider the order in which income, expenses, repayments, interest and offset contributions are applied each month.
-
-Example what-if questions:
-
-- What if I lose one of my jobs?
-- What if I receive a $30,000 redundancy payment?
-- What if interest rates increase by 1%?
-- What if my salary increases by $10,000?
-- What if I purchase another investment property?
-- What if I increase offset contributions by $500 per month?
-
-## Stage 7 — Dashboard visualisations and testing
-
-**Objective:** Replace demonstration values with live calculations and make the dashboard useful for understanding financial outcomes.
-
-### Visualisations
-
-- Mortgage balance over time.
-- Offset balance over time.
-- Net mortgage debt.
-- Cumulative interest paid.
-- Monthly income versus expenses.
-- Scenario comparison.
-- Estimated mortgage-free date.
-
-Use Recharts for the visualisations.
-
-### Testing
-
-Use Vitest for unit tests of:
-
-- Mortgage repayments.
-- Daily and periodic interest.
-- Offset savings.
-- Income annualisation.
-- Australian tax calculations.
-- Monthly surplus.
-- Projection calculations.
-- Scenario comparisons.
-
-Use Playwright later for end-to-end tests such as:
-
-- Adding an employment source.
-- Editing a mortgage.
-- Creating a scenario.
-- Changing an interest rate.
-- Verifying that dashboard results update.
-
-### Hints
-
-1. Test calculation functions independently of React.
-2. Use known numerical examples as test cases.
-3. Include boundary conditions and invalid inputs.
-4. Test that the baseline scenario matches the baseline projection.
-5. Use accessible labels and meaningful chart tooltips.
-6. Ensure charts remain usable on smaller screens.
-
-## Stage 8 — Persistence and deployment
-
-**Objective:** Make the application usable across sessions and deploy it publicly.
-
-### Functionality
-
-- Local storage persistence.
-- Saved financial profiles.
-- Saved and duplicated scenarios.
-- CSV export.
-- Responsive interface polish.
-- GitHub repository.
-- Cloudflare Pages deployment.
-
-### Hints
-
-1. Start with local storage before introducing a backend.
-2. Validate persisted data when loading it.
-3. Consider a version field in the saved data structure to support future migrations.
-4. Do not store sensitive financial data in a public repository.
-5. If adding accounts and cloud persistence later, consider PHP + MySQL or Node.js + PostgreSQL.
-6. Keep authentication and database work separate from the core calculation engine.
-
----
-
-# 5. Suggested workflow for every implementation step
-
-For each feature, follow this sequence:
-
-1. **Objective:** Understand what the feature needs to do.
-2. **Hints:** Review the relevant React, TypeScript, JavaScript or mathematical concepts.
-3. **Implementation:** Create or modify the specified files.
-4. **Explanation:** Understand the important functions, components, types and calculations.
-5. **Testing:** Run the code, compare expected results and investigate errors.
-6. **Git commit:** Commit the completed feature before moving on.
-
-Use three levels of implementation guidance:
-
-- **Essential:** Code required to complete the application.
-- **Optional:** Additional functionality that improves the project.
-- **Challenge:** An opportunity to implement something independently before reviewing the solution.
-
-# 6. Portfolio positioning
-
-**Project title:** Mortgage & Financial Planning Simulator
-
-**Suggested description:**
-
-*A React and TypeScript financial modelling application that projects mortgage repayments, offset account balances, household cash flow and long-term financial outcomes under configurable income, expenditure and interest rate scenarios.*
-
-This project complements a Personal Finance Dashboard and an Australian Property Market Explorer by combining financial analysis, property-related data visualisation and a more sophisticated calculation engine.
-
-It can demonstrate:
-
-| Skill | Portfolio value |
-|---|---|
-| React and TypeScript | Very high |
-| Component architecture | Very high |
-| State management | High |
-| Data visualisation | Very high |
-| Mathematical calculations | High |
-| Form handling and validation | High |
-| Responsive design | High |
-| Unit testing | Very high |
-| API integration | Medium–high |
-| Backend development | Additional advantage |
-
-## 7. Final development recommendations
-
-1. Prioritise the frontend and calculation engine. Do not get distracted by PHP, authentication or database development initially.
-2. Make accuracy a selling point. Include unit tests for mortgage repayments, offset calculations, tax calculations and scenario projections. Document assumptions and limitations.
-3. Make the interface polished. A sophisticated financial dashboard with intuitive forms, interactive charts and responsive layouts will be more impressive than a technically complex application with an awkward interface.
-4. Use Git from the beginning and commit each completed feature.
-5. Introduce Zustand, React Hook Form and Zod when their functionality becomes useful, rather than forcing every dependency into the first stage.
-6. Distinguish estimates from actual bank calculations and tax assessments. Do not present projections as financial or tax advice.
-
-**Immediate next step:** After completing Stage 1, implement Stage 2 — Financial Profile and Employment Management. Build the ability to add, edit and delete multiple employment sources, calculate gross monthly and annual income, and configure salary growth. Use fictional data in the public demonstration version.
