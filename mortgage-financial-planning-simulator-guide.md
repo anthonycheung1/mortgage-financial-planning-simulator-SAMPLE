@@ -1,3 +1,4 @@
+
 # Mortgage & Financial Planning Simulator
 
 # Section I — Roadmap, objectives and hints
@@ -45,18 +46,6 @@ The initial implementation is frontend-only. Do not introduce PHP, Node.js, a da
 
 Keep financial calculations in independent TypeScript modules, not inside React components.
 
-```text
-calculations/
-├── mortgage.ts
-├── offset.ts
-├── tax.ts
-├── income.ts
-├── expenses.ts
-└── projections.ts
-```
-
-A React component should display calculation results, not implement the calculation itself.
-
 #### 3.2 Currency, dates and precision
 
 - Use AUD ($) for all financial amounts.
@@ -69,18 +58,6 @@ A React component should display calculation results, not implement the calculat
 #### 3.3 Support multiple financial entities
 
 Do not design the data model around a single job or mortgage.
-
-```typescript
-interface FinancialProfile {
-  employment: Employment[];
-  mortgages: Mortgage[];
-  offsetAccounts: OffsetAccount[];
-  expenses: Expense[];
-  otherIncome: OtherIncome[];
-}
-```
-
-This supports multiple jobs, investment properties and offset accounts.
 
 #### 3.4 Work in increments
 
@@ -116,7 +93,7 @@ Attempt this step before consulting the corresponding implementation in Section 
 
 ### Step 1.4 — Create the application entry point
 
-**File: `src/main.tsx`**
+**File:** `src/main.tsx`
 
 **Hints:**
 - `BrowserRouter` enables client-side navigation.
@@ -124,7 +101,7 @@ Attempt this step before consulting the corresponding implementation in Section 
 
 ### Step 1.5 — Create the navigation sidebar
 
-**File: `src/components/layout/Sidebar.tsx`**
+**File:** `src/components/layout/Sidebar.tsx`
 
 **Hints:**
 1. `NavLink` is useful because it automatically tracks the active route.
@@ -134,29 +111,29 @@ Attempt this step before consulting the corresponding implementation in Section 
 
 ### Step 1.6 — Create the header
 
-**File: `src/components/layout/Header.tsx`**
+**File:** `src/components/layout/Header.tsx`
 
 ### Step 1.7 — Create the main layout
 
-**File: `src/components/layout/MainLayout.tsx`**
+**File:** `src/components/layout/MainLayout.tsx`
 
 **Hint:** `Outlet` is a React Router component that renders the page associated with the currently selected nested route. This allows one shared sidebar and header to be used across all pages.
 
 ### Step 1.8 — Create the page title component
 
-**File: `src/components/common/PageTitle.tsx`**
+**File:** `src/components/common/PageTitle.tsx`
 
 **Hint:** The interface defines the properties expected by the component. Try temporarily removing `description` from a component that uses `PageTitle`. TypeScript should identify the missing required property.
 
 ### Step 1.9 — Create the dashboard summary card
 
-**File: `src/components/dashboard/SummaryCard.tsx`**
+**File:** `src/components/dashboard/SummaryCard.tsx`
 
 **Hint:** This demonstrates component reusability. Instead of creating four separate cards with nearly identical JSX, create one component and pass different properties to it.
 
 ### Step 1.10 — Create the mortgage overview
 
-**File: `src/components/dashboard/MortgageOverview.tsx`**
+**File:** `src/components/dashboard/MortgageOverview.tsx`
 
 **Hints:**
 - `Intl.NumberFormat` handles Australian currency formatting.
@@ -166,37 +143,34 @@ Attempt this step before consulting the corresponding implementation in Section 
 
 ### Step 1.11 — Create the cash flow overview
 
-**File: `src/components/dashboard/CashFlowOverview.tsx`**
+**File:** `src/components/dashboard/CashFlowOverview.tsx`
 
 **Hint:** This is a good opportunity to practise `reduce()`. It accumulates all income and expenditure amounts into a single monthly surplus.
 
 ### Step 1.12 — Build the dashboard page
 
-**File: `src/pages/Dashboard.tsx`**
+**File:** `src/pages/Dashboard.tsx`
 
 ### Step 1.13 — Create placeholder pages
 
-**File: `src/pages/FinancialProfile.tsx`**
-
-**File: `src/pages/Mortgages.tsx`**
-
-**File: `src/pages/Income.tsx`**
-
-**File: `src/pages/Expenses.tsx`**
-
-**File: `src/pages/Scenarios.tsx`**
+**Files:**
+- `src/pages/FinancialProfile.tsx`
+- `src/pages/Mortgages.tsx`
+- `src/pages/Income.tsx`
+- `src/pages/Expenses.tsx`
+- `src/pages/Scenarios.tsx`
 
 ### Step 1.14 — Configure application routing
 
-**File: `src/App.tsx`**
+**File:** `src/App.tsx`
 
 ### Step 1.15 — Add global styling
 
-**File: `src/styles/global.css`**
+**File:** `src/styles/global.css`
 
 ### Step 1.16 — Style the application layout
 
-**File: `src/styles/layout.css`**
+**File:** `src/styles/layout.css`
 
 ### Step 1.17 — Test the application
 
@@ -236,21 +210,6 @@ The following is the development specification for the remaining stages. Each st
 
 #### Suggested files
 
-```text
-src/
-├── types/
-│   └── employment.ts
-├── components/
-│   └── employment/
-│       ├── EmploymentForm.tsx
-│       ├── EmploymentList.tsx
-│       └── EmploymentCard.tsx
-├── calculations/
-│   └── income.ts
-└── stores/
-    └── financialStore.ts
-```
-
 #### Hints
 
 1. Define a TypeScript union for employment types rather than using arbitrary strings.
@@ -280,19 +239,6 @@ src/
 - Estimated withholding versus estimated annual tax liability.
 
 #### Suggested files
-
-```text
-src/
-├── calculations/
-│   ├── tax.ts
-│   ├── medicare.ts
-│   ├── help.ts
-│   └── super.ts
-├── data/
-│   └── taxBrackets.ts
-└── types/
-    └── tax.ts
-```
 
 #### Hints
 
@@ -328,23 +274,6 @@ Tax rates and thresholds change. Use the correct Australian tax-year rules when 
 
 #### Suggested files
 
-```text
-src/
-├── calculations/
-│   ├── mortgage.ts
-│   ├── offset.ts
-│   └── amortisation.ts
-├── types/
-│   ├── mortgage.ts
-│   ├── property.ts
-│   └── offset.ts
-└── components/
-    └── mortgages/
-        ├── MortgageForm.tsx
-        ├── MortgageList.tsx
-        └── MortgageDetails.tsx
-```
-
 #### Hints
 
 1. Keep the outstanding loan principal separate from the offset balance.
@@ -373,7 +302,7 @@ Where:
 Principal reduction:
 
 \[
-P_t=R_t-I_t
+P_t = R_t-I_t
 \]
 
 Updated loan balance:
@@ -405,21 +334,6 @@ These are simplified periodic equations. The eventual daily-interest model shoul
 - Automatic surplus allocation to nominated offset accounts.
 
 #### Suggested files
-
-```text
-src/
-├── calculations/
-│   ├── income.ts
-│   ├── expenses.ts
-│   └── cashFlow.ts
-├── components/
-│   ├── income/
-│   ├── expenses/
-│   └── cashflow/
-└── types/
-    ├── expenses.ts
-    └── otherIncome.ts
-```
 
 #### Hints
 
@@ -463,22 +377,6 @@ Example monthly cash flow:
 - Financial milestones.
 
 #### Suggested files
-
-```text
-src/
-├── calculations/
-│   └── projections.ts
-├── types/
-│   └── scenario.ts
-├── stores/
-│   └── scenarioStore.ts
-└── components/
-    └── scenarios/
-        ├── ScenarioForm.tsx
-        ├── ScenarioList.tsx
-        ├── ScenarioComparison.tsx
-        └── ScenarioControls.tsx
-```
 
 #### Hints
 
@@ -634,9 +532,7 @@ Run:
 
 ```bash
 npm create vite@latest mortgage-financial-simulator -- --template react-ts
-
 cd mortgage-financial-simulator
-
 npm install
 ```
 
@@ -644,7 +540,6 @@ Install application dependencies:
 
 ```bash
 npm install recharts lucide-react react-router-dom
-
 npm install react-hook-form zod @hookform/resolvers zustand date-fns
 ```
 
@@ -732,7 +627,7 @@ src/
 
 ### Step 1.4 — Create the application entry point
 
-**File: `src/main.tsx`**
+**File:** `src/main.tsx`
 
 ```tsx
 import React from "react";
@@ -757,7 +652,7 @@ ReactDOM.createRoot(
 
 ### Step 1.5 — Create the navigation sidebar
 
-**File: `src/components/layout/Sidebar.tsx`**
+**File:** `src/components/layout/Sidebar.tsx`
 
 ```tsx
 import { NavLink } from "react-router-dom";
@@ -854,7 +749,7 @@ export default function Sidebar() {
 
 ### Step 1.6 — Create the header
 
-**File: `src/components/layout/Header.tsx`**
+**File:** `src/components/layout/Header.tsx`
 
 ```tsx
 import { Bell, Search } from "lucide-react";
@@ -891,7 +786,7 @@ export default function Header() {
 
 ### Step 1.7 — Create the main layout
 
-**File: `src/components/layout/MainLayout.tsx`**
+**File:** `src/components/layout/MainLayout.tsx`
 
 ```tsx
 import { Outlet } from "react-router-dom";
@@ -918,7 +813,7 @@ export default function MainLayout() {
 
 ### Step 1.8 — Create the page title component
 
-**File: `src/components/common/PageTitle.tsx`**
+**File:** `src/components/common/PageTitle.tsx`
 
 ```tsx
 interface PageTitleProps {
@@ -943,7 +838,7 @@ export default function PageTitle({
 
 ### Step 1.9 — Create the dashboard summary card
 
-**File: `src/components/dashboard/SummaryCard.tsx`**
+**File:** `src/components/dashboard/SummaryCard.tsx`
 
 ```tsx
 interface SummaryCardProps {
@@ -979,7 +874,7 @@ export default function SummaryCard({
 
 ### Step 1.10 — Create the mortgage overview
 
-**File: `src/components/dashboard/MortgageOverview.tsx`**
+**File:** `src/components/dashboard/MortgageOverview.tsx`
 
 ```tsx
 interface Mortgage {
@@ -1078,7 +973,7 @@ export default function MortgageOverview() {
 
 ### Step 1.11 — Create the cash flow overview
 
-**File: `src/components/dashboard/CashFlowOverview.tsx`**
+**File:** `src/components/dashboard/CashFlowOverview.tsx`
 
 ```tsx
 export default function CashFlowOverview() {
@@ -1139,7 +1034,7 @@ export default function CashFlowOverview() {
 
 ### Step 1.12 — Build the dashboard page
 
-**File: `src/pages/Dashboard.tsx`**
+**File:** `src/pages/Dashboard.tsx`
 
 ```tsx
 import {
@@ -1202,11 +1097,9 @@ export default function Dashboard() {
 }
 ```
 
-These are demonstration values, not live financial calculations. They will be replaced with actual data as the calculation engine develops.
-
 ### Step 1.13 — Create placeholder pages
 
-**File: `src/pages/FinancialProfile.tsx`**
+**File:** `src/pages/FinancialProfile.tsx`
 
 ```tsx
 import PageTitle from "../components/common/PageTitle";
@@ -1221,7 +1114,7 @@ export default function FinancialProfile() {
 }
 ```
 
-**File: `src/pages/Mortgages.tsx`**
+**File:** `src/pages/Mortgages.tsx`
 
 ```tsx
 import PageTitle from "../components/common/PageTitle";
@@ -1236,7 +1129,7 @@ export default function Mortgages() {
 }
 ```
 
-**File: `src/pages/Income.tsx`**
+**File:** `src/pages/Income.tsx`
 
 ```tsx
 import PageTitle from "../components/common/PageTitle";
@@ -1251,7 +1144,7 @@ export default function Income() {
 }
 ```
 
-**File: `src/pages/Expenses.tsx`**
+**File:** `src/pages/Expenses.tsx`
 
 ```tsx
 import PageTitle from "../components/common/PageTitle";
@@ -1266,7 +1159,7 @@ export default function Expenses() {
 }
 ```
 
-**File: `src/pages/Scenarios.tsx`**
+**File:** `src/pages/Scenarios.tsx`
 
 ```tsx
 import PageTitle from "../components/common/PageTitle";
@@ -1283,7 +1176,7 @@ export default function Scenarios() {
 
 ### Step 1.14 — Configure application routing
 
-**File: `src/App.tsx`**
+**File:** `src/App.tsx`
 
 ```tsx
 import { Routes, Route } from "react-router-dom";
@@ -1332,7 +1225,7 @@ export default function App() {
 
 ### Step 1.15 — Add global styling
 
-**File: `src/styles/global.css`**
+**File:** `src/styles/global.css`
 
 ```css
 * {
@@ -1381,7 +1274,7 @@ p {
 
 ### Step 1.16 — Style the application layout
 
-**File: `src/styles/layout.css`**
+**File:** `src/styles/layout.css`
 
 ```css
 .app-layout {
